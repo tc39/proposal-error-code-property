@@ -289,12 +289,17 @@ natural relationship between `.name`, `instanceof`, and the class hierarchy.
 
 Extend the `Error` constructor options bag (introduced in ES2022 for `cause`) to
 accept a `code` property. This applies to `Error`, all `NativeError` types
-(`TypeError`, `RangeError`, etc.), `AggregateError`, and `SuppressedError`:
+(`TypeError`, `RangeError`, etc.), and `AggregateError`:
 
 ```js
 new Error("something went wrong", { code: "ERR_SOMETHING" })
 new TypeError("expected string", { code: "ERR_INVALID_ARG_TYPE", cause: original })
 ```
+
+`SuppressedError` is intentionally excluded. It does not accept an options bag
+and does not install `cause`, as decided during the Explicit Resource Management
+proposal ([tc39/proposal-explicit-resource-management#147](https://github.com/tc39/proposal-explicit-resource-management/issues/147)).
+The same reasoning applies to `code`, so `SuppressedError` is left unchanged.
 
 The `.code` property would be:
 
