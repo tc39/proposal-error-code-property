@@ -296,6 +296,13 @@ new Error("something went wrong", { code: "ERR_SOMETHING" })
 new TypeError("expected string", { code: "ERR_INVALID_ARG_TYPE", cause: original })
 ```
 
+`SuppressedError` gains an options bag for this purpose, but it continues to
+ignore `cause`: as decided during the Explicit Resource Management proposal
+([tc39/proposal-explicit-resource-management#147](https://github.com/tc39/proposal-explicit-resource-management/issues/147)),
+a `SuppressedError` already describes its causal relationship through its
+`error` and `suppressed` properties. The spec therefore adds a separate
+`InstallErrorCode` abstract operation rather than extending `InstallErrorCause`.
+
 The `.code` property would be:
 
 - **Defined on instances**, not on `Error.prototype`
